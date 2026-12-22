@@ -1,0 +1,347 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>My wardrobe</title><meta name="theme-color" content="#243a5e">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceeeb;--card:#fafaf8;--ink:#14181f;--mut:#5b6571;--line:#d3d8d4;--acc:#243a5e;--on:#fff;--amb:#a86d0c;--ok:#2f6b4f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151b;--card:#1a202a;--ink:#eceff2;--mut:#9aa4b0;--line:#2c3441;--acc:#9bb8e8;--on:#0f1724;--amb:#e3a63f;--ok:#7cc4a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11151b;--card:#1a202a;--ink:#eceff2;--mut:#9aa4b0;--line:#2c3441;--acc:#9bb8e8;--on:#0f1724;--amb:#e3a63f;--ok:#7cc4a0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Figtree,system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:18px 16px 110px}
+h1{font:700 30px/1.1 'Bricolage Grotesque',Figtree,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+h2{font:600 18px/1.2 'Bricolage Grotesque',Figtree,sans-serif;margin:22px 0 10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.sub{color:var(--mut);font-size:14px;margin:0}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:12px 0 6px}.prog i{display:block;height:100%;background:var(--acc)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 8px;scrollbar-width:none}.chips button{flex:none}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px}
+.chip.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.tg{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;margin:2px 0 14px;font-size:14px}.tg label{display:flex;gap:8px;align-items:center;min-height:36px}
+.btn{border:1px solid var(--acc);background:var(--acc);color:var(--on);border-radius:10px;padding:10px 16px;font-weight:600;min-height:44px}
+.btn.alt{background:transparent;color:var(--acc)}.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.bar{display:flex;height:60px;gap:2px;margin-bottom:12px}
+.bar i{border-radius:6px}.bar i:first-child{border-radius:12px 6px 6px 12px}.bar i:last-child{border-radius:6px 12px 12px 6px}
+.bar i,.sw{background:var(--c);position:relative;display:block;box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}
+.bar i::after,.sw::after{content:"";position:absolute;inset:4px;border:1.5px dashed var(--st);border-radius:5px}
+.sw{width:40px;height:40px;border-radius:10px;flex:none}.sw::after{inset:3px;border-radius:7px}
+.pc{display:flex;gap:10px;align-items:baseline;padding:4px 0}.pc small{color:var(--mut);width:52px;flex:none}
+.tag{font-size:12px;color:var(--amb);border:1px solid var(--amb);border-radius:6px;padding:0 6px;margin-left:8px;white-space:nowrap}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.rh{display:flex;gap:12px;align-items:center;padding:10px 12px;cursor:pointer;flex-wrap:wrap}.rt{flex:1;min-width:140px}.rt b{display:block;font-weight:600}.rt small{color:var(--mut)}
+.pill{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.buy{color:var(--amb);border-color:var(--amb)}
+.rd{padding:0 14px 12px 64px;font-size:14px;color:var(--mut)}.rd p{margin:6px 0}.rd .btn{margin:4px 8px 0 0}
+.gap{border:1px dashed var(--amb);border-radius:14px;padding:12px 14px;margin-top:16px}
+input[type=search],input[type=text],select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;box-sizing:border-box;min-height:44px;margin:4px 0 12px}
+.top{display:flex;gap:10px;align-items:center}.top input,.top select{margin:4px 0;min-width:0;flex:1}.top .btn{flex:none}
+.wbuild{border:1px solid var(--acc);border-radius:16px;padding:14px;margin:10px 0 14px;background:color-mix(in srgb,var(--acc) 5%,var(--card))}.wbh{display:flex;justify-content:space-between;align-items:center;gap:10px}.wbh h2{margin:0}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.nav button{flex:1;border:0;background:none;padding:10px 4px;border-radius:10px;font-weight:600;color:var(--mut);min-height:48px}.nav button.on{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(92vw,380px)}dialog::backdrop{background:rgba(0,0,0,.45)}
+.acts{display:flex;gap:8px;justify-content:flex-end}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html{-webkit-text-size-adjust:100%}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.chips{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);margin:0 -16px;padding:10px 16px 8px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.rt b{overflow-wrap:anywhere}
+.rk{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.rk b{font:700 20px 'Bricolage Grotesque',Figtree,sans-serif}.rk span{color:var(--mut);font-size:14px}.card.best{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.chips.ns{position:static;margin:0;padding:6px 0 8px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}@media(min-width:720px){.fgrid{grid-template-columns:repeat(4,1fr)}}
+.sg{margin-bottom:10px}.sg p{margin:4px 0 0}.ck{display:flex;gap:10px;align-items:center;min-height:40px}
+.ckr{display:flex;align-items:center;gap:6px}.ckr label{display:flex;gap:10px;align-items:center;flex:1;min-height:40px}.x{border:0;background:none;color:var(--mut);font-size:22px;min-width:44px;min-height:44px}.pkh{display:flex;align-items:center;gap:14px;margin:12px 0 6px}.pkh b{min-width:28px;text-align:center;font-size:22px}
+@media(max-width:560px){.nav button{font-size:14px}}.ex{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}.tg .btn{min-height:44px}
+@media(max-width:560px){h1{font-size:26px}main{padding:14px 14px 104px}.chips{margin:0 -14px;padding-left:14px;padding-right:14px}.rd{padding-left:14px}.bar{height:52px}.tg .btn{width:100%}dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:16px 16px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+</style></head><body><main id="app"></main>
+<dialog id="dlg"><h2 style="margin-top:0">Add a piece</h2><label class="sub">Name</label><input id="nn" type="text" placeholder="e.g. Grey crew-neck sweatshirt"><label class="sub">Category</label><select id="nc"></select><div class="acts"><button class="btn alt" data-act="cancel">Cancel</button><button class="btn" data-act="save-add">Add piece</button></div></dialog>
+<script>
+const D=[{"id": "m0", "cat": "T-shirts", "name": "Black basic T-shirt", "own": true, "need": "no", "pairs": ["Blue jeans", "black chinos", "beige chinos", "olive cargo", "olive overshirt"], "occ": ["Everyday", "Travel"], "pri": "Low", "notes": "Check whether the lounge T-shirt is suitable for going out; if it is sleepwear, add a separate black basic.", "phase": ""}, {"id": "m1", "cat": "T-shirts", "name": "White / off-white basic T-shirt", "own": false, "need": "yes", "pairs": ["Beige chinos", "dark indigo jeans", "black chinos", "olive chinos", "olive overshirt", "denim jacket"], "occ": ["Everyday", "Date night", "Travel"], "pri": "High", "notes": "A versatile base layer. Prefer breathable cotton and a length that ends around mid-fly.", "phase": ""}, {"id": "m2", "cat": "T-shirts", "name": "Navy basic T-shirt", "own": true, "need": "no", "pairs": ["Beige chinos", "light blue jeans", "olive cargo", "grey trousers"], "occ": ["Everyday", "Travel"], "pri": "Low", "notes": "Keep if it is presentable outside the home.", "phase": ""}, {"id": "m3", "cat": "T-shirts", "name": "Grey basic T-shirt", "own": true, "need": "no", "pairs": ["Black chinos", "blue jeans", "olive cargo", "black track pants"], "occ": ["Everyday", "Gym"], "pri": "Low", "notes": "No immediate need for another grey T-shirt.", "phase": ""}, {"id": "m4", "cat": "T-shirts", "name": "Olive basic T-shirt", "own": false, "need": "opt", "pairs": ["Black chinos", "beige chinos", "blue jeans", "black track pants"], "occ": ["Everyday", "Travel"], "pri": "Low", "notes": "Optional because you already own an olive polo and olive sweater.", "phase": ""}, {"id": "m5", "cat": "T-shirts", "name": "Blue basic T-shirt", "own": false, "need": "opt", "pairs": ["Beige chinos", "black chinos", "light blue jeans"], "occ": ["Everyday", "Travel"], "pri": "Low", "notes": "Only add if you want more colour variety.", "phase": ""}, {"id": "m6", "cat": "Polos", "name": "Red polo", "own": true, "need": "no", "pairs": ["Dark jeans", "black chinos", "beige chinos"], "occ": ["Everyday", "Office", "Dinner"], "pri": "Low", "notes": "Already owned.", "phase": ""}, {"id": "m7", "cat": "Polos", "name": "Navy polo", "own": true, "need": "no", "pairs": ["Beige chinos", "olive chinos", "light blue jeans", "charcoal trousers"], "occ": ["Smart casual", "Office", "Dinner", "Family"], "pri": "Low", "notes": "One of your most versatile existing pieces.", "phase": ""}, {"id": "m8", "cat": "Polos", "name": "Burgundy polo", "own": true, "need": "no", "pairs": ["Charcoal trousers", "black chinos", "dark indigo jeans", "beige chinos"], "occ": ["Date night", "Dinner", "Evening out"], "pri": "Low", "notes": "Use as an easy evening outfit top.", "phase": ""}, {"id": "m9", "cat": "Polos", "name": "Black polo", "own": true, "need": "no", "pairs": ["Beige chinos", "grey trousers", "blue jeans"], "occ": ["Smart casual", "Office", "Evening out"], "pri": "Low", "notes": "Already owned.", "phase": ""}, {"id": "m10", "cat": "Polos", "name": "White polo", "own": true, "need": "no", "pairs": ["Navy chinos", "olive chinos", "blue jeans", "black chinos"], "occ": ["Everyday", "Office", "Travel"], "pri": "Low", "notes": "Already owned.", "phase": ""}, {"id": "m11", "cat": "Polos", "name": "Olive polo", "own": true, "need": "no", "pairs": ["Beige chinos", "black chinos", "dark jeans"], "occ": ["Office", "Travel"], "pri": "Low", "notes": "Already owned.", "phase": ""}, {"id": "m12", "cat": "Casual shirts", "name": "White cotton shirt", "own": true, "need": "no", "pairs": ["Dark indigo jeans", "beige chinos", "charcoal trousers", "black chinos"], "occ": ["Smart casual", "Office", "Dinner", "Family"], "pri": "Low", "notes": "Can be tucked or untucked depending on length and hem.", "phase": ""}, {"id": "m13", "cat": "Casual shirts", "name": "Pink shirt with white stripes", "own": true, "need": "no", "pairs": ["Navy chinos", "beige chinos", "dark jeans"], "occ": ["Everyday", "Office"], "pri": "Low", "notes": "Keep if the stripe is subtle and the fit is good.", "phase": ""}, {"id": "m14", "cat": "Casual shirts", "name": "Navy shirt", "own": true, "need": "no", "pairs": ["Beige chinos", "light blue jeans", "charcoal trousers"], "occ": ["Office", "Dinner", "Evening out"], "pri": "Low", "notes": "Avoid pairing with trousers that are too close in shade unless intentionally tonal.", "phase": ""}, {"id": "m15", "cat": "Casual shirts", "name": "Light blue Oxford shirt", "own": false, "need": "yes", "pairs": ["Beige chinos", "navy chinos", "dark indigo jeans", "charcoal trousers"], "occ": ["Smart casual", "Office", "Dinner", "Family"], "pri": "High", "notes": "A useful bridge between casual and office dressing.", "phase": "Phase 1"}, {"id": "m16", "cat": "Linen shirts", "name": "White / ecru linen shirt", "own": false, "need": "yes", "pairs": ["Beige chinos", "navy chinos", "olive chinos", "dark jeans"], "occ": ["Date night", "Dinner", "Travel", "Summer"], "pri": "High", "notes": "Choose linen or linen-cotton. Expect natural creasing.", "phase": "Phase 1"}, {"id": "m17", "cat": "Linen shirts", "name": "Light blue linen shirt", "own": false, "need": "yes", "pairs": ["Beige chinos", "white/stone trousers", "dark jeans", "navy chinos"], "occ": ["Everyday", "Date night", "Travel", "Summer"], "pri": "High", "notes": "Especially useful in humid weather.", "phase": ""}, {"id": "m18", "cat": "Casual shirts", "name": "Beige / stone casual shirt", "own": false, "need": "opt", "pairs": ["Black chinos", "dark jeans", "olive chinos"], "occ": ["Everyday", "Dinner", "Travel"], "pri": "Medium", "notes": "Optional; avoid buying if it looks too similar to your linen shirts.", "phase": ""}, {"id": "m19", "cat": "Casual shirts", "name": "Light green check shirt (Spykar)", "own": true, "need": "no", "pairs": ["Blue jeans", "black chinos", "olive cargo (if tones contrast)"], "occ": ["Everyday", "Travel"], "pri": "Low", "notes": "Existing item.", "phase": ""}, {"id": "m20", "cat": "Casual shirts", "name": "Blue denim shirt (Levi’s)", "own": true, "need": "no", "pairs": ["Black chinos", "beige chinos", "dark trousers"], "occ": ["Everyday", "Travel"], "pri": "Low", "notes": "Avoid pairing with jeans of a very similar wash.", "phase": ""}, {"id": "m21", "cat": "Jeans", "name": "Medium blue jeans (Integriti)", "own": true, "need": "no", "pairs": ["White T-shirt", "navy polo", "white shirt", "olive overshirt"], "occ": ["Everyday", "Office", "Travel"], "pri": "Low", "notes": "Keep if fit and hem are good.", "phase": ""}, {"id": "m22", "cat": "Jeans", "name": "Light blue jeans (Integriti)", "own": true, "need": "no", "pairs": ["Navy polo", "white T-shirt", "black T-shirt", "navy shirt"], "occ": ["Everyday", "Travel"], "pri": "Low", "notes": "More relaxed than dark denim.", "phase": ""}, {"id": "m23", "cat": "Jeans", "name": "Dark indigo jeans", "own": false, "need": "yes", "pairs": ["White shirt", "light blue Oxford", "navy polo", "burgundy polo", "olive overshirt"], "occ": ["Smart casual", "Office", "Date night", "Dinner", "Travel"], "pri": "High", "notes": "Choose a clean dark wash with minimal distressing.", "phase": "Phase 1"}, {"id": "m24", "cat": "Jeans", "name": "Black jeans", "own": false, "need": "opt", "pairs": ["White T-shirt", "olive overshirt", "blue denim shirt", "burgundy polo"], "occ": ["Evening out", "Travel"], "pri": "Low", "notes": "Optional because black chinos already cover some of these outfits.", "phase": ""}, {"id": "m25", "cat": "Chinos", "name": "Black chinos (Levi’s)", "own": true, "need": "no", "pairs": ["White T-shirt", "white shirt", "olive overshirt", "burgundy polo", "denim shirt"], "occ": ["Smart casual", "Office", "Dinner"], "pri": "Low", "notes": "Existing key neutral bottom.", "phase": ""}, {"id": "m26", "cat": "Chinos", "name": "Beige / stone chinos", "own": false, "need": "yes", "pairs": ["Navy polo", "white T-shirt", "white linen shirt", "blue Oxford", "burgundy polo", "olive shirt"], "occ": ["Everyday", "Smart casual", "Office", "Date night", "Dinner", "Family"], "pri": "Very high", "notes": "Best first trouser purchase for outfit versatility.", "phase": "Phase 1"}, {"id": "m27", "cat": "Chinos", "name": "Navy chinos", "own": true, "need": "no", "pairs": ["White shirt", "light blue shirt", "white polo", "beige/stone shirt", "burgundy polo"], "occ": ["Smart casual", "Office", "Dinner", "Family"], "pri": "Low", "notes": "Choose a navy that differs clearly from your navy tops.", "phase": "Phase 2"}, {"id": "m28", "cat": "Chinos", "name": "Olive chinos", "own": false, "need": "yes", "pairs": ["White T-shirt", "navy polo", "white linen shirt", "light blue shirt", "black polo"], "occ": ["Everyday", "Office", "Travel"], "pri": "Medium", "notes": "Your olive cargo is not a direct substitute for clean chinos.", "phase": "Phase 3"}, {"id": "m29", "cat": "Trousers", "name": "Charcoal tailored trousers", "own": false, "need": "yes", "pairs": ["White shirt", "navy polo", "burgundy polo", "light blue shirt", "black polo"], "occ": ["Office", "Date night", "Dinner", "Formal"], "pri": "High", "notes": "Mid-rise, clean front, tailored straight or slim-tapered fit.", "phase": "Phase 2"}, {"id": "m30", "cat": "Casual bottoms", "name": "Olive cargo pants", "own": true, "need": "no", "pairs": ["Black T-shirt", "white T-shirt", "navy T-shirt", "denim shirt", "sneakers"], "occ": ["Everyday", "Travel"], "pri": "Low", "notes": "Keep for utility/casual wear, not office smart casual.", "phase": ""}, {"id": "m31", "cat": "Casual bottoms", "name": "Black track pants", "own": true, "need": "no", "pairs": ["Basic T-shirts", "gym tops if fabric and fit are suitable", "sneakers"], "occ": ["Everyday", "Travel", "Gym"], "pri": "Low", "notes": "Confirm whether these are suitable for training.", "phase": ""}, {"id": "m32", "cat": "Shorts", "name": "Lounge shorts", "own": true, "need": "no", "pairs": ["Basic T-shirts", "casual polos", "gym tops only if performance fabric"], "occ": ["Everyday", "Travel"], "pri": "Medium", "notes": "Check number, condition and whether any are suitable for workouts.", "phase": ""}, {"id": "m33", "cat": "Outerwear", "name": "Denim jacket", "own": true, "need": "no", "pairs": ["White/black T-shirt", "polo", "dark jeans", "black chinos"], "occ": ["Everyday", "Evening out", "Travel"], "pri": "Low", "notes": "Keep if it layers comfortably over your shoulders and arms.", "phase": ""}, {"id": "m34", "cat": "Outerwear", "name": "Olive overshirt / lightweight jacket", "own": false, "need": "yes", "pairs": ["White T-shirt", "black T-shirt", "navy T-shirt", "beige chinos", "black chinos", "dark jeans"], "occ": ["Smart casual", "Date night", "Evening out", "Travel"], "pri": "Very high", "notes": "Choose lightweight cotton/twill for Kolkata; avoid heavy winter fabric.", "phase": "Phase 1"}, {"id": "m35", "cat": "Outerwear", "name": "Lightweight rain jacket", "own": false, "need": "yes", "pairs": ["T-shirts", "polos", "jeans", "chinos", "casual sneakers"], "occ": ["Travel", "Monsoon"], "pri": "High", "notes": "Packable and water-resistant; functional rather than fashion-led.", "phase": "Phase 3"}, {"id": "m36", "cat": "Outerwear", "name": "Lightweight bomber jacket", "own": false, "need": "yes", "pairs": ["White T-shirt", "black T-shirt", "dark jeans", "black chinos"], "occ": ["Evening out", "Travel"], "pri": "Medium", "notes": "Needed; buy after essential trousers and shoes.", "phase": "Phase 4"}, {"id": "m37", "cat": "Outerwear", "name": "Unstructured blazer", "own": false, "need": "opt", "pairs": ["White T-shirt", "Oxford shirt", "charcoal trousers", "dark jeans", "chinos"], "occ": ["Smart casual", "Office", "Dinner", "Formal"], "pri": "Medium", "notes": "Only if you need a smarter layer for events or work.", "phase": "Phase 4"}, {"id": "m38", "cat": "Knitwear", "name": "Olive sweater", "own": true, "need": "no", "pairs": ["White/black T-shirt", "black chinos", "blue jeans", "beige chinos"], "occ": ["Family", "Travel"], "pri": "Low", "notes": "Already owned.", "phase": ""}, {"id": "m39", "cat": "Knitwear", "name": "Black sweater", "own": true, "need": "no", "pairs": ["White T-shirt", "blue jeans", "beige chinos", "charcoal trousers"], "occ": ["Dinner", "Travel"], "pri": "Low", "notes": "Already owned.", "phase": ""}, {"id": "m40", "cat": "Knitwear", "name": "Pink sweater", "own": true, "need": "no", "pairs": ["Dark jeans", "navy chinos", "charcoal trousers"], "occ": ["Everyday"], "pri": "Low", "notes": "Keep if the colour and fit work for you.", "phase": ""}, {"id": "m41", "cat": "Footwear", "name": "Converse high-top canvas sneakers", "own": true, "need": "no", "pairs": ["Blue jeans", "black chinos", "olive cargo", "T-shirts", "denim shirt"], "occ": ["Everyday", "Travel"], "pri": "Low", "notes": "Existing casual shoe.", "phase": ""}, {"id": "m42", "cat": "Footwear", "name": "USPA white sneakers", "own": true, "need": "no", "pairs": ["Beige chinos", "navy chinos", "jeans", "polos", "linen shirts"], "occ": ["Everyday", "Smart casual", "Travel"], "pri": "Low", "notes": "If clean, minimal and comfortable, these already fill the white-sneaker role.", "phase": ""}, {"id": "m43", "cat": "Footwear", "name": "Skechers casual shoes", "own": true, "need": "no", "pairs": ["Jeans", "cargo pants", "track pants", "casual T-shirts"], "occ": ["Everyday", "Travel"], "pri": "Low", "notes": "Keep if comfortable and in good condition.", "phase": ""}, {"id": "m44", "cat": "Footwear", "name": "Brown loafers", "own": false, "need": "yes", "pairs": ["Beige chinos", "navy chinos", "charcoal trousers", "dark indigo jeans", "linen/Oxford shirts"], "occ": ["Smart casual", "Date night", "Dinner", "Family"], "pri": "High", "notes": "Choose a comfortable penny loafer in brown or dark tan.", "phase": "Phase 2"}, {"id": "m45", "cat": "Footwear", "name": "Formal shoes", "own": false, "need": "yes", "pairs": ["Charcoal trousers", "formal shirt", "blazer", "formal/ethnic outfits as appropriate"], "occ": ["Formal"], "pri": "Medium", "notes": "Confirm whether you already own formal footwear before buying.", "phase": "Phase 4"}, {"id": "m46", "cat": "Footwear", "name": "Gym / training shoes", "own": false, "need": "yes", "pairs": ["Training T-shirts", "gym shorts", "training joggers"], "occ": ["Gym"], "pri": "High", "notes": "Select based on your training type and comfort.", "phase": "Phase 3"}, {"id": "m47", "cat": "Footwear", "name": "Chelsea boots", "own": false, "need": "yes", "pairs": ["Dark indigo jeans", "black chinos", "beige chinos", "charcoal trousers", "unstructured blazer"], "occ": ["Smart casual", "Date night", "Dinner", "Evening out", "Travel"], "pri": "Medium", "notes": "Choose dark brown or black leather/suede with a sleek, comfortable sole.", "phase": "Phase 4"}, {"id": "m48", "cat": "Gym wear", "name": "Moisture-wicking training T-shirts", "own": false, "need": "yes", "pairs": ["Training shorts", "training joggers", "gym shoes"], "occ": ["Gym"], "pri": "High", "notes": "You work out frequently; create a rotation so laundry is manageable.", "phase": "Phase 3"}, {"id": "m49", "cat": "Gym wear", "name": "Training shorts", "own": false, "need": "yes", "pairs": ["Training T-shirts", "gym shoes", "sports socks"], "occ": ["Gym"], "pri": "High", "notes": "Choose breathable fabric and a comfortable inseam.", "phase": ""}, {"id": "m50", "cat": "Gym wear", "name": "Training joggers", "own": false, "need": "opt", "pairs": ["Training T-shirts", "sweatshirt", "gym shoes"], "occ": ["Travel", "Gym"], "pri": "Medium", "notes": "Use the existing track pants if they allow unrestricted movement.", "phase": ""}, {"id": "m51", "cat": "Gym wear", "name": "Sports socks", "own": false, "need": "yes", "pairs": ["Gym shoes", "training outfits"], "occ": ["Gym"], "pri": "Medium", "notes": "Breathable, comfortable socks.", "phase": ""}, {"id": "m52", "cat": "Accessories", "name": "Casio watches", "own": true, "need": "no", "pairs": ["All casual, smart-casual and office outfits", "match strap/finish to outfit"], "occ": ["Everyday", "Office", "Travel"], "pri": "Low", "notes": "Already more than sufficient; no watch purchase needed.", "phase": ""}, {"id": "m53", "cat": "Accessories", "name": "Black belt", "own": false, "need": "conf", "pairs": ["Black chinos", "charcoal trousers", "black formal shoes"], "occ": ["Smart casual", "Office", "Formal"], "pri": "Medium", "notes": "Only buy if you do not already own one.", "phase": ""}, {"id": "m54", "cat": "Accessories", "name": "Brown belt", "own": false, "need": "conf", "pairs": ["Beige chinos", "navy chinos", "olive chinos", "brown loafers"], "occ": ["Smart casual", "Date night", "Family"], "pri": "Medium", "notes": "Coordinate leather tone with footwear where practical.", "phase": ""}, {"id": "m55", "cat": "Accessories", "name": "Everyday / travel bag", "own": false, "need": "opt", "pairs": ["Travel outfits", "casual office outfits", "everyday basics"], "occ": ["Travel", "Monsoon"], "pri": "Low", "notes": "Optional; choose based on what you currently use.", "phase": ""}, {"id": "m56", "cat": "Ethnic wear", "name": "Kurtas / festive outfits", "own": false, "need": "conf", "pairs": ["Churidar or tailored trousers", "suitable sandals/loafers", "Nehru jacket if desired"], "occ": ["Family", "Formal"], "pri": "Medium", "notes": "Not enough information to determine whether you need these. Audit existing ethnic wear first.", "phase": ""}];
+const OC=["WFH","Everyday","Smart casual","Office","Date night","Dinner","Family","Evening out","Travel","Formal","Gym"];
+const PR={"Very high":0,"High":1,"Medium":2,"Low":3};
+D.forEach(i=>{if(i.cat==='T-shirts'&&i.own)i.occ=['WFH'];if(/Lounge shorts|Black track pants/.test(i.name))i.occ=[...new Set([...i.occ,'WFH'])];if(/^Navy chinos$|^White cotton shirt/.test(i.name))i.occ=[...new Set([...i.occ,'Formal'])];if(/^Converse/.test(i.name))i.name='Blue '+i.name;if(i.name==='Black belt'){i.own=true;i.need='no';i.notes='You own it. Wear it with black or dark outfits.'}if(i.name==='Brown belt'){i.need='yes';i.pri='High';i.notes='Buy a plain dark brown leather belt in a slim width to match your Chelsea boots.'}if(i.name==='Training shorts'){i.name='Black training shorts';i.notes='Breathable fabric with a 5 to 7 inch inseam suits your height.'}if(/^Lightweight bomber jacket/.test(i.name)){i.name='Olive bomber jacket';i.need='yes';i.pri='High';i.occ=['Everyday','Travel','Evening out','Date night'];i.notes='Choose a dark olive, waist-length bomber in a slim cut. It sits at the waistband, which suits your height.'}if(/^Olive overshirt/.test(i.name)){i.name='Stone overshirt';i.notes='Stone or sand, in a regular-slim cut so it fits over a tee or polo. Replaces the olive version because you already have plenty of olive.'}});
+const k3=D.findIndex(i=>i.name==='Olive chinos');if(k3>=0)D.splice(k3,1);const k4=D.findIndex(i=>i.name==='Light blue Oxford shirt');if(k4>=0)D.splice(k4,1);
+const k0=D.findIndex(i=>i.name==='Kurtas / festive outfits');if(k0>=0)D.splice(k0,1);const k1=D.findIndex(i=>i.name==='Chelsea boots');if(k1>=0)D.splice(k1,1);const k2=D.findIndex(i=>i.name==='Casio watches');if(k2>=0)D.splice(k2,1);
+const KN='You own it. Short kurtas suit festive and family occasions; for weddings pair with tailored trousers.';
+const EXTRA=[
+{id:'x1',cat:'Ethnic wear',name:'Red short kurta (2)',own:true,need:'no',pairs:['jeans','chinos','trousers'],occ:['Family','Formal'],pri:'Low',notes:'You own two. '+KN.slice(12),phase:''},
+{id:'x2',cat:'Ethnic wear',name:'Pink short kurta',own:true,need:'no',pairs:['jeans','chinos','trousers'],occ:['Family','Formal'],pri:'Low',notes:KN,phase:''},
+{id:'x3',cat:'Ethnic wear',name:'Yellow short kurta',own:true,need:'no',pairs:['jeans','chinos','trousers'],occ:['Family','Formal'],pri:'Low',notes:KN,phase:''},
+{id:'x4',cat:'Jeans',name:'White straight-fit jeans',own:true,need:'no',rare:true,pairs:['navy polo','black polo','burgundy polo','olive polo','red polo','navy shirt','pink shirt','light blue shirt','blue denim shirt','black T-shirt'],occ:['Everyday','Summer','Smart casual','Date night','Dinner','Family'],pri:'Low',notes:'You rarely wear these, so outfits using them rank lower. Your only straight cut; keep clean and pair with darker tops.',phase:''},
+{id:'x5',cat:'Footwear',name:'Dark brown suede Chelsea boots',own:true,need:'no',pairs:['chinos','jeans','trousers','polos','shirts','kurtas'],occ:['Everyday','Smart casual','Office','Date night','Dinner','Family','Formal'],pri:'Low',notes:'Suede suits smart casual, dates and family events. Keep it away from rain and peak summer heat; brush it and use a suede protector spray.',phase:''},
+{id:'x6',cat:'Accessories',name:'Navy cap',own:false,need:'opt',pairs:[],occ:['Everyday','Travel','Gym'],pri:'Low',notes:'Optional. A plain cap with no loud logo suits your style.',phase:''},
+{id:'x7',cat:'Accessories',name:'Black cap',own:false,need:'opt',pairs:[],occ:['Everyday','Travel','Gym'],pri:'Low',notes:'Optional. A plain cap with no loud logo suits your style.',phase:''},
+{id:'x8',cat:'Accessories',name:'Black sunglasses',own:false,need:'opt',pairs:[],occ:['Everyday','Travel'],pri:'Low',notes:'Optional. Slim, classic frames suit a slim-fit look.',phase:''},
+{id:'x9',cat:'Accessories',name:'Casio A158 steel bracelet watch',own:true,need:'no',pairs:[],occ:['Office','Smart casual','Date night','Dinner','Family','Everyday'],pri:'Low',notes:'Your smartest everyday watch. Steel goes with almost any outfit.',phase:''},
+{id:'x10',cat:'Accessories',name:'Casio Royale steel watch',own:true,need:'no',pairs:[],occ:['Office','Formal','Family','Dinner','Date night','Evening out'],pri:'Low',notes:'Your dressiest watch. Use it for weddings, office and dinners.',phase:''},
+{id:'x11',cat:'Accessories',name:'Casio F-91W in gold and black',own:true,need:'no',pairs:[],occ:['Everyday','Travel'],pri:'Low',notes:'Retro casual. The gold looks best with brown, burgundy, olive and beige.',phase:''},
+{id:'x12',cat:'Accessories',name:'Casio W-218 in beige',own:true,need:'no',pairs:[],occ:['Everyday','Travel'],pri:'Low',notes:'Casual. Best with olive, beige, white and denim.',phase:''},
+{id:'x13',cat:'Accessories',name:'Casio analog-digital rectangle watch',own:true,need:'no',pairs:[],occ:['Everyday','Travel','Gym'],pri:'Low',notes:'Casual to smart casual. Works well with navy, black, grey and white.',phase:''},
+{id:'x14',cat:'Accessories',name:'Black G-Shock',own:true,need:'no',pairs:[],occ:['Gym','Everyday','Travel'],pri:'Low',notes:'Sporty. Use it for the gym, travel and casual black or navy outfits.',phase:''},
+{id:'x15',cat:'Gym wear',name:'White training shorts',own:false,need:'yes',pairs:['gym tank top','training T-shirts','gym shoes','sports socks'],occ:['Gym'],pri:'High',notes:'Choose an opaque or lined fabric so it is not see-through when wet. A 5 to 7 inch inseam suits your height.',phase:''},
+{id:'x16',cat:'Gym wear',name:'Black gym tank top',own:false,need:'yes',pairs:['training shorts','joggers','gym shoes'],occ:['Gym'],pri:'High',notes:'Black hides sweat and works with both the white and black shorts. Choose a slim, moisture-wicking cut.',phase:''},
+{id:'x17',cat:'Knitwear',name:'Light grey zip-up hoodie',own:true,need:'no',pairs:['T-shirts','polos','jeans','chinos','cargo'],occ:['Everyday','Travel','Gym'],pri:'Medium',notes:'Light grey works with every bottom you own and fills your grey gap. It shows sweat and dirt, so wash it often and wear it on its own over a tee.',phase:''},
+{id:'x18',cat:'Casual shirts',name:'Light blue striped Oxford shirt',own:true,need:'no',pairs:['navy chinos','beige chinos','black chinos','charcoal trousers','white jeans','olive cargo'],occ:['Office','Smart casual','Everyday','Date night','Dinner','Family'],pri:'Low',notes:'Slim fit, button-down collar. Keep the rest of the outfit plain and avoid other patterns.',phase:''}];
+let S={owned:{},custom:[],layer:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem('wardrobe-v1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('wardrobe-v1',JSON.stringify(S))}catch(e){}};
+let tab='outfits',occ='Smart casual',cat='All',q='',open={},outs=null,pk={days:4,type:'Mixed',laundry:false,gym:false},wPick='',wSel='',wOcc='',wLayer=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const items=()=>D.concat(EXTRA,S.custom);
+const isOwned=i=>S.owned[i.id]!==undefined?S.owned[i.id]:i.own;
+const sing=w=>w.length>3&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w;
+const toks=s=>s.toLowerCase().replace(/\(.*?\)/g,'').replace(/t-shirt/g,'tshirt').replace(/[^a-z\/ ]/g,' ').split(/\s+/).filter(Boolean).map(t=>t.split('/').map(sing).join('/'));
+const wset=i=>i._w||(i._w=new Set(toks(i.name).flatMap(t=>t.split('/'))));
+const m=(p,i)=>{const s=wset(i);return toks(p).every(g=>g.split('/').some(a=>s.has(a)))};
+const compat=(a,b)=>a.custom||b.custom?1:(a.pairs.some(p=>m(p,b))?1:0)+(b.pairs.some(p=>m(p,a))?1:0);
+const slot=i=>{const c=i.cat;if(/shirts?$|Polos/.test(c))return'top';if(/Jeans|Chinos|Trousers|bottoms|Shorts/.test(c))return'bottom';if(c==='Footwear')return'shoes';if(c==='Ethnic wear')return'top';if(/Outerwear|Knitwear/.test(c))return'layer';if(c==='Gym wear')return/shirt|top/i.test(i.name)?'top':/short|jogger/i.test(i.name)?'bottom':null;return null};
+const COL=[['light blue','#9dbfe0'],['dark indigo','#1c2b4a'],['indigo','#1c2b4a'],['charcoal','#3b3f46'],['burgundy','#6b1f33'],['navy','#1f2d4d'],['black','#17181b'],['white','#f4f3ee'],['ecru','#e8e0cc'],['beige','#d6c3a0'],['stone','#d6c3a0'],['olive','#68693a'],['red','#b3282d'],['pink','#e3a1b5'],['grey','#9a9da3'],['green','#9fbf8a'],['yellow','#e6c23a'],['brown','#6a4630'],['blue','#4f7bb5'],['denim','#4f7bb5']];
+function colorOf(n){n=n.toLowerCase();let b=null,p=99;COL.forEach(c=>{const k=n.indexOf(c[0]);if(k>=0&&k<p){p=k;b=c[1]}});b=b||'#b9bcc0';const r=parseInt(b.slice(1,3),16),g=parseInt(b.slice(3,5),16),l=parseInt(b.slice(5),16);return[b,(.299*r+.587*g+.114*l)/255>.6?'rgba(0,0,0,.3)':'rgba(255,255,255,.6)']}
+const sw=i=>{const c=colorOf(i.name);return `<span class="sw" style="--c:${c[0]};--st:${c[1]}"></span>`};
+const FAM=[['light blue','blue'],['dark indigo','blue'],['indigo','blue'],['denim','blue'],['blue','blue'],['charcoal','grey'],['grey','grey'],['burgundy','red'],['red','red'],['navy','navy'],['black','black'],['white','white'],['ecru','beige'],['beige','beige'],['stone','beige'],['olive','olive'],['pink','pink'],['green','green'],['yellow','yellow'],['brown','brown']];
+const fam=i=>{const n=i.name.toLowerCase();let b='',p=99;FAM.forEach(([k,f])=>{const x=n.indexOf(k);if(x>=0&&x<p){p=x;b=f}});return b};
+const isDenim=i=>/denim/i.test(i.name)||(/Jeans/.test(i.cat)&&fam(i)==='blue');
+const ALIAS={'Evening out':['Date night','Dinner','Smart casual'],'Date night':['Dinner','Smart casual'],'Dinner':['Smart casual']};
+const okOcc=i=>i.occ.includes(occ)||(ALIAS[occ]||[]).some(a=>i.occ.includes(a));
+function clash(ps){if(occ==='WFH'||occ==='Gym')return false;const F=ps.map(fam),has=x=>F.includes(x),t=ps.find(i=>slot(i)==='top'),b=ps.find(i=>slot(i)==='bottom'),s=ps.find(i=>slot(i)==='shoes');
+ if(t&&b&&fam(t)===fam(b)&&!['white','beige','grey'].includes(fam(t)))return true;
+ const l=ps.find(i=>slot(i)==='layer');if(l&&[t,b].some(x=>x&&fam(x)===fam(l)&&!['black','white','grey','beige'].includes(fam(l))))return true;if(l&&t&&/hoodie/i.test(l.name)&&/Casual shirts|Linen/.test(t.cat))return true;
+ if(has('black')&&has('navy'))return true;if(has('green')&&has('olive'))return true;if(has('red')&&has('pink'))return true;
+ if(ps.filter(isDenim).length>1)return true;
+ if(s&&b&&fam(s)==='brown'&&fam(b)==='black')return true;return false}
+function tip(o){if(occ==='WFH')return'';const t=o.t,l=o.l,k=[];
+ if(t.cat==='Ethnic wear')k.push('Wear the kurta untucked with slim trousers and cuff the hem once at the ankle.');
+ else if(l&&/Knitwear/.test(l.cat))k.push(/Polos/.test(t.cat)?'Wear the sweater over the polo with the collar out.':'Let the shirt collar sit above the sweater and keep the sleeves unrolled.');
+ else if(l)k.push('Wear the jacket open over a clean, plain inner layer.');
+ else if(/Polos/.test(t.cat))k.push('Untucked works if the hem ends near mid-fly; otherwise half-tuck.');
+ else if(/Casual shirts|Linen/.test(t.cat))k.push('Tuck for smart casual, or leave untucked if the hem ends near mid-fly. Roll the sleeves twice.');
+ if(o.f&&/Chelsea/.test(o.f.name))k.push('Keep the trouser hem slim so it just touches the boot top, or cuff once.');if(fam(o.b)==='white')k.push('White jeans work best with darker tops; check that inner wear does not show.');
+ return k.join(' ')}
+const unlock=i=>{const s=slot(i),n=s==='top'||s==='layer'?'bottom':s==='bottom'||s==='shoes'?'top':null;return n?items().filter(o=>isOwned(o)&&slot(o)===n&&compat(i,o)).length:0};
+const stat=()=>{const a=items(),o=a.filter(isOwned).length,b=a.filter(i=>!isOwned(i)&&i.need==='yes').length;return{o,b,p:Math.round(o/(o+b||1)*100)}};
+const SEA=['All','Spring','Summer','Monsoon','Autumn','Winter'];
+const curSeason=()=>{const m=new Date().getMonth();return m===2?'Spring':m<2||m===11?'Winter':m<6?'Summer':m<9?'Monsoon':'Autumn'};
+let season=curSeason();
+function seas(i){const n=i.name,c=i.cat,A=SEA.slice(1);if(i.custom)return A;if(c==='Knitwear')return['Autumn','Winter'];if(/rain jacket|raincoat/i.test(n))return['Monsoon'];if(/Bomber|blazer/i.test(n))return['Autumn','Winter'];if(c==='Outerwear')return['Spring','Autumn','Winter'];if(/Chelsea|suede/i.test(n))return['Spring','Autumn','Winter'];if(/USPA white/i.test(n))return['Spring','Summer','Autumn','Winter'];if(c==='Shorts')return['Spring','Summer','Monsoon'];if(/linen/i.test(n+c))return['Spring','Summer','Monsoon'];if(/sunglasses/i.test(n))return['Spring','Summer','Autumn','Winter'];return A}
+const inSeason=i=>season==='All'||seas(i).includes(season);
+function acc(o){if(occ==='WFH')return[];const r=[],ps=[o.t,o.b,o.f,o.l].filter(Boolean),by=n=>items().find(i=>i.name===n),brown=o.f&&fam(o.f)==='brown';
+ r.push(['watch',pickWatch(o)]);
+ if(/Chinos|Jeans|Trousers/.test(o.b.cat)&&o.t.cat!=='Ethnic wear'&&o.t.cat!=='T-shirts'&&(/Casual shirts|Linen/.test(o.t.cat)||['Office','Smart casual','Date night','Dinner','Evening out','Formal','Family'].includes(occ))){const n=brown||fam(o.b)!=='black'?'Brown belt':'Black belt';r.push(['belt',n+(brown?' to match the boots':''),by(n)])}
+ if(['Everyday','Travel','Gym'].includes(occ)&&o.t.cat!=='Ethnic wear'){const n=ps.map(fam).includes('black')?'Black cap':'Navy cap';r.push(['cap',n,by(n)])}
+ if(['Everyday','Travel'].includes(occ)&&season!=='Monsoon')r.push(['shades','Black sunglasses',by('Black sunglasses')]);
+ return r}
+const WATCH=[
+{n:'Casio A158 steel bracelet watch',f:2.9,g:['navy','grey','black','white','blue','brown','beige']},
+{n:'Casio Royale steel watch',f:3.2,g:['navy','grey','black','white','blue','brown','beige','olive']},
+{n:'Casio F-91W in gold and black',f:1.9,g:['brown','red','olive','beige','black','white']},
+{n:'Casio W-218 in beige',f:1.4,g:['olive','beige','white','blue','brown','green']},
+{n:'Casio analog-digital rectangle watch',f:2,g:['navy','black','blue','grey','white','olive']},
+{n:'Black G-Shock',f:.8,g:['black','navy','olive','grey','blue','white']}];
+function pickWatch(o,ex){const fs=[o.t,o.b,o.f,o.l].filter(Boolean).map(fam),t=occ==='Gym'?.5:(TARGET[occ]||2),brown=o.f&&fam(o.f)==='brown';
+ const r=WATCH.filter(w=>!(ex&&ex[w.n])).map(w=>({w,s:-Math.abs(w.f-t)*2+fs.filter(x=>w.g.includes(x)).length*.3+(brown&&/gold/.test(w.n)?.4:0)+(occ==='Formal'&&/Royale/.test(w.n)?1:0)})).sort((a,b)=>b.s-a.s||a.w.n.localeCompare(b.w.n));
+ return r.length?r[0].w.n+(r[1]&&r[1].s>=r[0].s-.8?', or '+r[1].w.n:''):''}
+const best=(arr,f)=>arr.map(x=>({x,k:f(x)})).filter(z=>z.k>0).sort((a,b)=>b.k-a.k||a.x.name.localeCompare(b.x.name))[0]?.x;
+const TARGET={Formal:3,Office:2.6,Dinner:2.6,'Date night':2.6,'Evening out':2.6,Family:2.8,'Smart casual':2.5,Everyday:1.8,Travel:1.6,WFH:1,Gym:.5,Summer:1.8,Monsoon:1.5};
+const PREF=['black','white','navy','olive','blue'];
+const lm=h=>(.299*parseInt(h.slice(1,3),16)+.587*parseInt(h.slice(3,5),16)+.114*parseInt(h.slice(5),16))/255;
+const FORM=i=>{const c=i.cat,n=i.name;if(/hoodie/i.test(n))return 1;if(c==='Gym wear'||/training shoes/i.test(n))return .3;if(c==='Ethnic wear')return 3;if(c==='Footwear')return/Chelsea|loafer|formal|derby/i.test(n)?3:/Converse/.test(n)?1:2;if(/Chinos|Trousers/.test(c))return 3;if(c==='Jeans'||c==='Polos')return 2;if(/Casual shirts|Linen/.test(c))return/White cotton|Navy shirt|Oxford/.test(n)?3:2;if(c==='T-shirts')return 1;if(c==='Shorts')return 0;if(/Casual bottoms/.test(c))return 1;if(c==='Knitwear')return 2.5;return 2};
+function score(o){let s=5;const w=[],ps=[o.t,o.b,o.f,o.l].filter(Boolean);
+ const av=ps.reduce((a,i)=>a+FORM(i),0)/ps.length,df=av-(TARGET[occ]||2);s-=Math.min(2.5,Math.abs(df)*1.5);
+ w.push(Math.abs(df)<.35?'Right level of dressiness for this occasion':df<0?'A little casual for this occasion':'A little dressy for this occasion');
+ if(compat(o.t,o.b)>1){s+=1;w.push('A proven top and bottom pair')}
+ s+=[o.t,o.b,o.f].filter(i=>i&&i.occ.includes(occ)).length*.5;
+ const pf=[o.t,o.b].filter(i=>PREF.includes(fam(i))||/burgundy/i.test(i.name)).length;s+=pf*.4;if(pf===2)w.push('Built from your preferred colours');
+ const d=Math.abs(lm(colorOf(o.t.name)[0])-lm(colorOf(o.b.name)[0]));
+ if(d>=.25&&d<=.65){s+=.8;w.push('Balanced light and dark contrast')}else if(d>.65)s+=.2;
+ if(o.f){s+=.5;if(/Chelsea/.test(o.f.name)&&['navy','olive','beige','white','blue','grey'].includes(fam(o.b))){s+=.5;w.push('The boots suit this trouser colour')}}else if(occ!=='WFH')s-=1.5;
+ if(ps.some(i=>i.rare))s-=1;if(o.l)s+=.3;{const al=(lm(colorOf(o.t.name)[0])+lm(colorOf(o.b.name)[0]))/2;if((season==='Summer'||season==='Spring')&&al>.5){s+=.4;w.push('Light colours suit the heat')}else if(season==='Winter'&&al<.4)s+=.3}if(!isOwned(o.t)||!isOwned(o.b)||(o.f&&!isOwned(o.f)))s-=.3;
+ return{s:Math.max(0,Math.min(10,s)),w:w.slice(0,3)}}
+function gen(){
+ const a=items().filter(inSeason).filter(isOwned),by=s=>a.filter(i=>slot(i)===s&&okOcc(i));
+ const T=by('top').filter(i=>!(occ==='Formal'&&i.cat==='Polos')),B=by('bottom'),F=by('shoes'),L=by('layer'),out=[];
+ T.forEach(t=>B.forEach(b=>{if(compat(t,b)&&!clash([t,b])){const o={t,b};o.f=best(F.filter(f=>!clash([t,b,f])),f=>compat(f,b)*2+compat(f,t)+(f.occ.includes(occ)?1:0));if(S.layer&&occ!=='Summer'&&t.cat!=='Ethnic wear')o.l=best(L.filter(l=>!clash([t,b,l])),l=>compat(l,t)+compat(l,b)+(l.occ.includes(occ)?1:0));const r=score(o);o.s=r.s;o.w=r.w;out.push(o)}}));
+ return out.sort((x,y)=>y.s-x.s)}
+const gaps=()=>items().filter(i=>!isOwned(i)&&(i.need==='yes'||i.need==='opt')&&i.occ.includes(occ)&&slot(i)).sort((a,b)=>PR[a.pri]-PR[b.pri]||unlock(b)-unlock(a)).slice(0,3);
+const ownBtn=i=>`<button class="btn sm" data-act="own" data-id="${i.id}">I own this</button>`;
+function card(o,ix){const ps=[['top',o.t],['bottom',o.b],['shoes',o.f],['layer',o.l]].filter(p=>p[1]),fl={top:3,bottom:3,shoes:1.4,layer:2};
+ const why=OC.filter(n=>n!==occ&&o.t.occ.includes(n)&&o.b.occ.includes(n)).slice(0,3);
+ return `<div class="card${ix===0?' best':''}"><div class="rk"><b>${ix===0?'Best pick':`#${ix+1}`}</b><span>${o.s.toFixed(1)} / 10</span></div><div class="bar">${ps.map(([s,i])=>{const c=colorOf(i.name);return `<i style="--c:${c[0]};--st:${c[1]};flex:${fl[s]}"></i>`}).join('')}</div>${ps.map(([s,i])=>`<div class="pc"><small>${s}</small><span>${esc(i.name)}${isOwned(i)?'':'<span class="tag">to buy</span>'}</span></div>`).join('')}${o.f||occ==='WFH'?'':'<div class="pc"><small>shoes</small><span class="sub">No matching pair yet</span></div>'}${(x=>x.length?`<div class="ex">${x.map(([s,t,i])=>`<div class="pc"><small>${s}</small><span>${esc(t)}${i&&!isOwned(i)?`<span class="tag">${i.need==='conf'?'confirm':'to buy'}</span>`:''}</span></div>`).join('')}</div>`:'')(acc(o))}${o.w.length?`<p class="sub" style="margin-top:8px">${o.w.join('. ')}.</p>`:''}${tip(o)?`<p class="sub" style="margin-top:8px">${tip(o)}</p>`:''}${why.length?`<p class="sub" style="margin-top:8px">Also works for ${why.join(', ').toLowerCase()}</p>`:''}</div>`}
+function withState(o,se,ly,fn){const po=occ,ps=season,pl=S.layer;occ=o;season=se;S.layer=ly;try{return fn()}finally{occ=po;season=ps;S.layer=pl}}
+function withOcc(o,fn){return withState(o,season,S.layer||/Autumn|Winter/.test(season),fn)}
+function pieceOccs(p){const r=OC.filter(o=>p.occ.includes(o)||(ALIAS[o]||[]).some(a=>p.occ.includes(a))).filter(o=>!(o==='Formal'&&p.cat==='Polos'));return r.length?r:['Everyday']}
+function findFor(p,targetOcc,useLayer,allSeas){
+ const voccs=pieceOccs(p),sl=slot(p),ly=sl==='layer'?true:useLayer;
+ const oos=allSeas||!inSeason(p)||(/sunglasses/i.test(p.name)&&season==='Monsoon'),se=oos?'All':season;
+ const runFor=(o,allowBuy)=>withState(o,se,ly,()=>{
+  const pool=items().filter(inSeason).filter(x=>x.id===p.id||isOwned(x)||(allowBuy&&x.need==='yes'));
+  const by=s=>pool.filter(i=>slot(i)===s&&(i.id===p.id||okOcc(i)));
+  let T=by('top').filter(i=>i.id===p.id||!(occ==='Formal'&&i.cat==='Polos')),B=by('bottom'),F=by('shoes'),L=by('layer');
+  if(sl==='top')T=[p];else if(sl==='bottom')B=[p];else if(sl==='shoes')F=[p];else if(sl==='layer'){L=[p];T=T.filter(t=>t.cat!=='Ethnic wear')}
+  const out=[],runPass=relax=>{
+   T.forEach(t=>B.forEach(b=>{
+    if(!(compat(t,b)||(relax&&(sl==='top'||sl==='bottom')))||clash([t,b]))return;
+    const f=sl==='shoes'?(!clash([t,b,p])&&(relax||p.custom||compat(p,b)+compat(p,t)>0)?p:null):best(F.filter(f=>!clash([t,b,f])),f=>compat(f,b)*2+compat(f,t)+(f.occ.includes(occ)?1:0));
+    if(sl==='shoes'&&!f)return;
+    const l=t.cat==='Ethnic wear'?null:sl==='layer'?(!clash([t,b,p])&&(relax||p.custom||compat(p,t)+compat(p,b)>0)?p:null):(ly&&occ!=='Summer'?best(L.filter(l=>!clash([t,b,l])),l=>compat(l,t)+compat(l,b)+(l.occ.includes(occ)?1:0)):null);
+    if(sl==='layer'&&!l)return;
+    const x={t,b,f,l},r=score(x);x.s=r.s;x.w=r.w;out.push(x);
+   }));
+  };
+  runPass(false);if(!out.length&&(sl==='shoes'||sl==='layer'))runPass(true);
+  out.sort((x,y)=>y.s-x.s);
+  if(sl===null){
+   const w=WATCH.find(x=>x.n===p.name);
+   if(w){const wm=out.filter(x=>pickWatch(x).includes(p.name));return(wm.length?wm:out).slice(0,3)}
+   const am=out.filter(x=>acc(x).some(a=>a[2]&&a[2].id===p.id));
+   if(am.length||/belt|cap|sunglasses/i.test(p.name))return am.slice(0,3);
+  }
+  if(sl==='shoes'||sl==='layer'||sl===null){
+   const ut={},ub={},div=[];
+   for(const x of out){if((ut[x.t.id]||0)>=2||(ub[x.b.id]||0)>=2)continue;ut[x.t.id]=(ut[x.t.id]||0)+1;ub[x.b.id]=(ub[x.b.id]||0)+1;div.push(x);if(div.length>=3)break}
+   return div;
+  }
+  return out.slice(0,3);
+ });
+ const tryOccs=targetOcc&&voccs.includes(targetOcc)?[targetOcc]:voccs;
+ let chosen=tryOccs[0],res=[],usedBuy=false;
+ for(const o of tryOccs){const r=runFor(o,false);if(r.length){chosen=o;res=r;break}}
+ if(!res.length)for(const o of tryOccs){const r=runFor(o,true);if(r.length){chosen=o;res=r;usedBuy=true;break}}
+ return{chosen,voccs,oos,usedBuy,res,se,ly};
+}
+function genFor(p,targetOcc,useLayer){
+ const r=findFor(p,targetOcc,useLayer,false);
+ return withState(r.chosen,r.se,r.ly,()=>({occ:r.chosen,voccs:r.voccs,oos:r.oos,usedBuy:r.usedBuy,count:r.res.length,html:r.res.map((x,i)=>card(x,i)).join('')}));
+}
+function unlockOutfit(p){
+ const r=findFor(p,'',false,true),x=r.res[0];
+ if(!x)return'';
+ const ps=[x.t,x.b,x.f,x.l].filter(Boolean);
+ if(slot(p)===null&&!ps.includes(p))ps.push(p);
+ return ps.map(i=>i.name.replace(/ \(.*?\)/,'')).join(', ');
+}
+const SEATIP={Autumn:'Cooler evenings: bring in the Chelsea boots, sweaters and the denim jacket.',Winter:'Layer up with the bomber, hoodie and sweaters. Keep light colours for daytime.',Spring:'Overshirt weather. Linen and polos work, and the boots are fine early on.',Summer:'Go light: linen, light colours and sneakers. Skip the boots and sweaters.',Monsoon:'Choose quick-dry pieces and keep suede and white sneakers dry.'};
+function sugg(){const s=[],own=items().filter(isOwned);
+ if(SEATIP[season])s.push(['This season',SEATIP[season]]);
+ const nb=items().filter(i=>!isOwned(i)&&i.need==='yes').sort((a,b)=>PR[a.pri]-PR[b.pri]||unlock(b)-unlock(a)).slice(0,3);
+ if(nb.length)s.push(['Buy next',nb.map(i=>i.name+(unlock(i)?' (works with '+unlock(i)+' of your pieces)':'')).join('; ')+'.']);
+ const fc={};own.filter(i=>['top','bottom','layer'].includes(slot(i))&&i.cat!=='Gym wear'&&i.cat!=='T-shirts').forEach(i=>{const f=fam(i)||'other';fc[f]=(fc[f]||0)+1});
+ const heavy=Object.entries(fc).filter(([f,n])=>n>=4&&f!=='other'&&f!=='blue');
+ if(heavy.length)s.push(['Colour balance','You own a lot of '+heavy.map(([f,n])=>f+' ('+n+')').join(' and ')+'. Add different colours before buying more of these.']);
+ const miss=['beige','grey'].filter(f=>!fc[f]),fill=items().filter(i=>!isOwned(i)&&i.need==='yes'&&miss.includes(fam(i))).map(i=>i.name);
+ if(miss.length)s.push(['Missing colours','No '+miss.join(' or ')+' pieces yet.'+(fill.length?' On your list: '+fill.join(', ')+'.':'')]);
+ const empty=[],used=new Set(),sv=season;season='All';
+ try{OC.forEach(o=>withOcc(o,()=>{const g=gen();if(!g.length&&o!=='WFH')empty.push(o);g.forEach(x=>[x.t,x.b,x.f,x.l].forEach(i=>i&&used.add(i.id)))}))}finally{season=sv}
+ empty.forEach(o=>{const nd=items().filter(i=>!isOwned(i)&&i.need==='yes'&&i.occ.includes(o)&&slot(i)).map(i=>i.name).slice(0,3);s.push(['No '+o+' outfits yet',nd.length?'Needs: '+nd.join(', ')+'.':'No matching pieces on your list yet.'])});
+ const un=own.filter(i=>['top','bottom'].includes(slot(i))&&!used.has(i.id));
+ if(un.length)s.push(['Not in any outfit',un.map(i=>i.name).join(', ')+'. These do not pair with anything yet. Tell me how you like to wear them.']);
+ return s}
+const TYPES={Casual:['Everyday','Travel','Smart casual'],Work:['Office','Smart casual'],Mixed:['Everyday','Smart casual','Office','Date night'],Family:['Family','Formal','Everyday']};
+function plan(){const occs=TYPES[pk.type],n=pk.days,po=occ;occ=occs[0];
+ try{const own=items().filter(isOwned).filter(inSeason).filter(i=>!(S.pkOut||{})[i.id]),ok=i=>occs.some(o=>i.occ.includes(o)||(ALIAS[o]||[]).some(a=>i.occ.includes(a))),by=s=>own.filter(i=>slot(i)===s&&ok(i));
+  const T=by('top'),B=by('bottom'),F=by('shoes'),L=by('layer'),P=(t,b)=>compat(t,b)&&!clash([t,b]);
+  const nb=Math.min(B.length,n<=2?1:n<=4?2:n<=7?3:4),bs=[];
+  const sorted=B.map(b=>({b,s:T.filter(t=>P(t,b)).length-(b.rare?5:0)})).sort((x,y)=>y.s-x.s).map(z=>z.b);
+  sorted.forEach(b=>{if(bs.length<nb&&!bs.some(c=>fam(c)===fam(b)))bs.push(b)});sorted.forEach(b=>{if(bs.length<nb&&!bs.includes(b))bs.push(b)});
+  const nt=Math.min(T.length,pk.laundry&&n>6?6:n),ts=[];
+  while(ts.length<nt){const c=T.filter(t=>!ts.includes(t)).map(t=>({t,s:bs.filter(b=>P(t,b)).length*2+(ts.some(x=>fam(x)===fam(t))?0:1)})).filter(z=>z.s>=2).sort((x,y)=>y.s-x.s||x.t.name.localeCompare(y.t.name))[0];if(!c)break;ts.push(c.t)}
+  const fs=F.map(f=>({f,s:bs.reduce((a,b)=>a+compat(f,b),0)+ts.reduce((a,t)=>a+compat(f,t),0)*.5+(f.occ.includes('Travel')&&occs.includes('Travel')?1:0)})).sort((x,y)=>y.s-x.s).slice(0,n>=3&&F.length>1?2:1).map(z=>z.f);
+  const ls=[];if(season!=='Summer'&&L.length){const sc=L.map(l=>({l,s:ts.reduce((a,t)=>a+bs.filter(b=>P(t,b)&&!clash([t,b,l])).length,0)})).sort((x,y)=>y.s-x.s);if(sc[0].s>0){ls.push(sc[0].l);if(n>=4){const o=sc.find(z=>z.l.cat!==ls[0].cat&&z.s>0);if(o)ls.push(o.l)}}}
+  const uses={},days=[];
+  for(let d=0;d<n;d++){const t=ts[d%(ts.length||1)];if(!t){days.push(null);continue}
+   const b=bs.filter(b=>P(t,b)).sort((x,y)=>(uses[x.id]||0)-(uses[y.id]||0))[0];
+   if(!b){days.push({t});continue}uses[b.id]=(uses[b.id]||0)+1;
+   days.push({t,b,o:occs[d%occs.length],f:best(fs.filter(f=>!clash([t,b,f])),f=>compat(f,b)*2+compat(f,t)+1),l:ls.length?best(ls.filter(l=>!clash([t,b,l])),l=>compat(l,t)+compat(l,b)+1):null})}
+  const ds=days.filter(x=>x&&x.b);
+  const wn=[...new Set(ds.map(x=>{occ=x.o;return pickWatch(x,S.pkOut||{}).split(', or ')[0]}).filter(Boolean))].slice(0,2);
+  const belts=[...new Set(ds.flatMap(x=>{occ=x.o;return acc(x).filter(a=>a[0]==='belt'&&a[2]&&isOwned(a[2])&&!(S.pkOut||{})[a[2].id]).map(a=>a[2])}))];
+  return{days,ts,bs,fs,ls,wn,belts,pairs:ts.reduce((a,t)=>a+bs.filter(b=>P(t,b)).length,0)}
+ }finally{occ=po}}
+function vPack(){const p=plan(),n=pk.days,g=x=>x.name.replace(/ \(.*?\)/,''),out=S.pkOut||{},pkd=S.packed||{},sec=[];
+ const add=(h,rows)=>{rows=rows.filter(r=>!out[r.k]);if(rows.length)sec.push([h,rows])},R=i=>({k:i.id,l:g(i)}),W=s=>({k:s,l:s});
+ add('Tops',p.ts.map(R));add('Bottoms',p.bs.map(R));add('Shoes',p.fs.map(R));add('Layers',p.ls.map(R));add('Accessories',[...p.wn.map(W),...p.belts.map(R)]);
+ if(pk.gym){const gw=items().filter(i=>isOwned(i)&&i.cat==='Gym wear'&&!out[i.id]);add('Gym kit',gw.length?gw.map(R):['Training shorts \u00d72 (not owned yet)','Tank or training tee \u00d72 (not owned yet)','Training shoes (not owned yet)'].map(W))}
+ add('Essentials',['Underwear \u00d7'+(n+1),'Socks \u00d7'+(n+1)+' pairs','Sleepwear \u00d7'+(n>5?2:1),'Toiletries and grooming kit','Phone, charger and power bank','Wallet, ID and tickets'].map(W));
+ const adds=(S.pkAdd||[]).map(a=>({k:a.k,l:a.l,x:1}));if(adds.length)sec.push(['Added by you',adds]);
+ const all=sec.flatMap(s=>s[1]),done=all.filter(r=>pkd[r.k]).length,have=new Set(all.map(r=>r.l)),opts=[...new Set(items().filter(isOwned).map(g))].filter(o=>!have.has(o)).sort(),skipped=Object.entries(out),
+  bag=n<=3?'Backpack or small duffel (25 to 35 L)':n<=6?'Cabin bag (35 to 45 L)':n<=10?'Cabin bag plus a daypack, or a medium check-in bag':'Medium check-in bag plus a daypack';
+ return `<h1>Pack for a trip</h1><p class="sub">Picks the fewest pieces that make the most outfits.</p>
+ <div class="pkh"><button class="btn alt sm" data-act="pkd" data-v="-1" aria-label="Fewer days">\u2212</button><b>${n}</b><span class="sub">${n===1?'day':'days'}</span><button class="btn alt sm" data-act="pkd" data-v="1" aria-label="More days">+</button></div>
+ <div class="chips ns">${Object.keys(TYPES).map(k=>`<button class="chip ${k===pk.type?'on':''}" data-act="pkt" data-v="${k}">${k}</button>`).join('')}</div>
+ <p class="sub">Season</p><div class="chips ns">${SEA.map(k=>`<button class="chip ${k===season?'on':''}" data-act="season" data-v="${k}">${k}</button>`).join('')}</div>
+ <div class="tg"><label><input type="checkbox" data-act="pkl" ${pk.laundry?'checked':''}>Laundry available</label><label><input type="checkbox" data-act="pkg" ${pk.gym?'checked':''}>Include gym kit</label></div>
+ ${p.bs.length&&p.ts.length?`<div class="card"><b>${p.ts.length} tops and ${p.bs.length} bottoms make ${p.pairs} outfits</b><p class="sub">${bag}.${p.ts.length<n?' You only have '+p.ts.length+' suitable tops, so some will repeat.':''}</p></div>`:'<div class="card">No matching pieces for this trip type and season yet.</div>'}
+ <h2>Day by day</h2><div class="card">${p.days.map((x,i)=>`<div class="pc"><small>Day ${i+1}</small><span>${x&&x.b?esc([x.t,x.b,x.f,x.l].filter(Boolean).map(g).join(' + ')):'Repeat a favourite outfit'}</span></div>`).join('')}</div>
+ <h2>Pack list</h2><p class="sub" id="pkc">Packed ${done} of ${all.length}</p><p class="sub">Tap \u00d7 to skip a piece and the outfits re-plan without it. Items you add are not used in the day-by-day plan.</p>
+ ${sec.map(([h,a])=>`<div class="card" style="margin-top:10px"><b>${h}</b>${a.map(r=>`<div class="ckr"><label><input type="checkbox" data-act="pk" data-k="${esc(r.k)}" ${pkd[r.k]?'checked':''}>${esc(r.l)}</label><button class="x" data-act="${r.x?'pkdel':'pkx'}" data-k="${esc(r.k)}" data-l="${esc(r.l)}" aria-label="${r.x?'Remove':'Skip'} ${esc(r.l)}">\u00d7</button></div>`).join('')}</div>`).join('')}
+ <h2>Add to your bag</h2><div class="card"><select id="pks"><option value="">Pick from your wardrobe</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select><input id="pkn" type="text" placeholder="Or type any item, like umbrella"><button class="btn" data-act="pkadd">Add to bag</button></div>
+ ${skipped.length?`<h2>Skipped</h2><div class="card">${skipped.map(([k,l])=>`<div class="ckr"><span class="sub" style="flex:1">${esc(l)}</span><button class="btn alt sm" data-act="pkr" data-k="${esc(k)}">Bring back</button></div>`).join('')}</div>`:''}
+ <button class="btn alt sm" data-act="pkreset" style="margin-top:12px">Clear ticks</button>
+ <h2>Packing tips</h2><div class="card"><p class="sub" style="margin:0">Roll tees and polos, fold shirts, and keep shoes in separate bags. Wear the heaviest shoes and jacket while travelling. Stick to two or three colours so everything mixes.</p></div>`}
+function vOutfits(){
+ const d=new Date(),hr=d.getHours(),dt=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+ if(!outs)outs=gen();const g=gaps();
+ return `<h1>${hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'}</h1><p class="sub">${dt}</p>
+ <div class="chips">${OC.map(n=>`<button class="chip ${n===occ?'on':''}" data-act="occ" data-v="${n}">${n}</button>`).join('')}</div>
+ <p class="sub" style="margin-top:4px">Season</p><div class="chips ns">${SEA.map(n=>`<button class="chip ${n===season?'on':''}" data-act="season" data-v="${n}">${n}</button>`).join('')}</div><div class="tg"><label><input type="checkbox" data-act="layer" ${S.layer?'checked':''}>Add a layer</label></div>
+ ${outs.length?`<div class="grid">${outs.slice(0,3).map(card).join('')}</div>`:`<div class="card"><b>No full outfits for ${occ.toLowerCase()} yet.</b><p class="sub">You need at least one matching top and bottom for this occasion and season, so try another season too. See the pieces below, or add what you own in Wardrobe.</p></div>`}
+ ${occ==='Formal'?'<p class="sub" style="margin-top:12px">These are semi-formal looks. For weddings, add tailored trousers and a muted kurta.</p>':''}${g.length?`<div class="gap"><b>Worth adding for ${occ.toLowerCase()}</b>${g.map(i=>`<div class="rh" style="padding:8px 0">${sw(i)}<div class="rt"><b>${esc(i.name)}</b><small>Works with ${unlock(i)} pieces you own</small></div>${ownBtn(i)}</div>`).join('')}</div>`:''}
+ <h2>Suggestions</h2>${sugg().map(([t,x])=>`<div class="card sg"><b>${esc(t)}</b><p class="sub">${esc(x)}</p></div>`).join('')}`}
+function row(i){const o=isOwned(i),op=open[i.id];
+ return `<div class="row"><div class="rh" data-act="open" data-id="${i.id}">${sw(i)}<div class="rt"><b>${esc(i.name)}</b><small>${esc(i.cat)}</small></div><span class="pill ${o?'ok':i.need==='yes'?'buy':''}">${o?'Owned':i.need==='yes'?'To buy':i.need==='opt'?'Optional':'Check'}</span></div>${op?`<div class="rd">${i.pairs.length?`<p>Pairs with ${esc(i.pairs.join(', '))}</p>`:''}${i.occ.length&&!i.custom?`<p>Good for ${esc(i.occ.join(', ').toLowerCase())}</p>`:''}${i.notes?`<p>${esc(i.notes)}</p>`:''}<button class="btn sm" data-act="mkout" data-id="${i.id}">Create outfit</button><button class="btn sm ${o?'alt':''}" data-act="own" data-id="${i.id}">${o?'Mark as not owned':'I own this'}</button>${i.custom?`<button class="btn sm alt" data-act="del" data-id="${i.id}">Remove</button>`:''}</div>`:''}</div>`}
+function list(){const el=document.getElementById('list');if(!el)return;const t=q.toLowerCase(),a=items().filter(i=>(cat==='All'||i.cat===cat)&&(!t||(i.name+' '+i.cat).toLowerCase().includes(t)));
+ el.innerHTML=a.length?a.map(row).join(''):'<p class="sub">Nothing matches. Try a different search or add the piece.</p>'}
+function vWard(){const all=items(),cats=['All',...new Set(all.map(i=>i.cat))],owned=all.filter(isOwned),unowned=all.filter(i=>!isOwned(i)),p=wPick?all.find(i=>i.id===wPick):null;
+ const optg=(lbl,arr)=>arr.length?`<optgroup label="${lbl}">${arr.map(i=>`<option value="${esc(i.id)}" ${i.id===(wSel||wPick)?'selected':''}>${esc(i.name)} (${esc(i.cat)})</option>`).join('')}</optgroup>`:'';
+ let wout='';
+ if(p){const r=genFor(p,wOcc,wLayer),sl=slot(p),showLayer=sl!=='layer'&&r.occ!=='WFH'&&r.occ!=='Summer'&&p.cat!=='Ethnic wear';
+  wout=`<div class="wbuild" id="wout"><div class="wbh"><h2>Outfits with ${esc(p.name)}</h2><button class="x" data-act="wclose" aria-label="Close">\u00d7</button></div>
+  <div class="chips ns">${r.voccs.map(n=>`<button class="chip ${n===r.occ?'on':''}" data-act="wocc" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+  ${showLayer?`<div class="tg" style="margin-bottom:10px"><label><input type="checkbox" data-act="wlayer" ${wLayer?'checked':''}>Add a layer</label></div>`:''}
+  ${r.oos?'<p class="sub" style="margin:0 0 10px">Showing all-season pairings because this piece is out of season.</p>':''}
+  ${r.usedBuy?'<p class="sub" style="margin:0 0 10px">Includes pieces from your shopping list because no full owned match was found yet.</p>':''}
+  ${r.count?`<div class="grid">${r.html}</div>`:`<div class="card">No matching outfits for ${esc(p.name)} under ${esc(r.occ)} yet.</div>`}</div>`;}
+ return `<h1>My wardrobe</h1><p class="sub">Choose a piece to create an outfit, or tap a piece below for details.</p><div class="top"><input id="q" type="search" placeholder="Search pieces" value="${esc(q)}"><button class="btn" data-act="add">Add</button></div>
+ <div class="top"><select id="wpick" data-act="wpick" aria-label="Choose a piece"><option value="">Choose a piece to style...</option>${optg('Owned',owned)}${optg('On shopping list',unowned)}</select><button class="btn" data-act="mkout-sel">Create outfit</button></div>
+ ${wout}<div class="chips">${cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-act="cat" data-v="${c}">${esc(c)}</button>`).join('')}</div><div id="list"></div>`}
+let sf={q:'',cat:'All',pri:'All',ph:'All',sort:'Priority'};
+const shopItems=()=>items().filter(i=>!isOwned(i)&&(i.need==='yes'||i.need==='opt'));
+function shopList(){const el=document.getElementById('sl');if(!el)return;
+ const t=sf.q.toLowerCase(),all=shopItems(),f=all.filter(i=>(sf.cat==='All'||i.cat===sf.cat)&&(sf.pri==='All'||i.pri===sf.pri)&&(sf.ph==='All'||i.phase===sf.ph)&&(!t||(i.name+' '+i.cat).toLowerCase().includes(t)));
+ const so=sf.sort==='Most useful'?(a,b)=>unlock(b)-unlock(a)||PR[a.pri]-PR[b.pri]:sf.sort==='Category'?(a,b)=>a.cat.localeCompare(b.cat)||PR[a.pri]-PR[b.pri]:sf.sort==='Name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>PR[a.pri]-PR[b.pri]||unlock(b)-unlock(a);
+ f.sort(so);const need=f.filter(i=>i.need==='yes'),opt=f.filter(i=>i.need==='opt'),on=sf.q||sf.cat!=='All'||sf.pri!=='All'||sf.ph!=='All';
+ const r=i=>{const u=unlockOutfit(i);return`<div class="row"><div class="rh">${sw(i)}<div class="rt"><b>${esc(i.name)}</b><small>${i.pri} priority${u?` · Unlocks: ${esc(u)}`:unlock(i)?`, works with ${unlock(i)} pieces you own`:''}</small></div>${i.phase?`<span class="pill">${i.phase}</span>`:''}<button class="btn sm" data-act="own" data-id="${i.id}">Bought</button></div></div>`};
+ el.innerHTML=`<p class="sub" style="margin-bottom:10px">Showing ${f.length} of ${all.length}${on?' <button class="btn alt sm" data-act="sfclear">Clear filters</button>':''}</p>`+(f.length?need.map(r).join('')+(opt.length?`<h2>Optional</h2>${opt.map(r).join('')}`:''):`<div class="card">${all.length?'Nothing matches these filters.':'Nothing left on your list.'}</div>`)}
+function vShop(){const all=shopItems(),cats=[...new Set(all.map(i=>i.cat))].sort(),phs=[...new Set(all.map(i=>i.phase).filter(Boolean))].sort();
+ const sel=(f,label,opts)=>`<select data-act="sf" data-f="${f}" aria-label="${label}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${sf[f]===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+ return `<h1>Shopping list</h1><p class="sub">Choose slim or tapered cuts. Tap Bought and the piece joins your wardrobe and outfits.</p>
+ <input id="sq" type="search" placeholder="Search the list" value="${esc(sf.q)}" style="margin-top:12px">
+ <div class="fgrid">${sel('cat','Category',[['All','All categories'],...cats.map(c=>[c,c])])}${sel('pri','Priority',[['All','All priorities'],...['Very high','High','Medium','Low'].map(p=>[p,p+' priority'])])}${sel('ph','Phase',[['All','All phases'],...phs.map(p=>[p,p])])}${sel('sort','Sort',[['Priority','Sort: priority'],['Most useful','Sort: most useful'],['Category','Sort: category'],['Name','Sort: name']])}</div>
+ <div id="sl"></div>`}
+function render(){const s=stat();
+ document.getElementById('app').innerHTML=`<div class="prog"><i style="width:${s.p}%"></i></div><p class="sub" style="margin-bottom:14px">${s.o} pieces owned, ${s.b} still to buy (${s.p}% ready)</p>${tab==='outfits'?vOutfits():tab==='ward'?vWard():tab==='pack'?vPack():vShop()}<nav class="nav">${[['outfits','Outfits'],['ward','Wardrobe'],['shop','Shop'],['pack','Pack']].map(([k,l])=>`<button class="${k===tab?'on':''}" data-act="tab" data-v="${k}">${l}</button>`).join('')}</nav>`;
+ if(tab==='ward')list();if(tab==='shop')shopList();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,id=t.dataset.id,v=t.dataset.v;
+ if(a==='tab'){tab=v;render()}
+ else if(a==='occ'){occ=v;outs=null;render()}
+ else if(a==='season'){season=v;outs=null;const y=scrollY;render();scrollTo(0,y)}
+ else if(a==='pkd'){pk.days=Math.max(1,Math.min(14,pk.days+Number(v)));const y=scrollY;render();scrollTo(0,y)}
+ else if(a==='pkt'){pk.type=v;const y=scrollY;render();scrollTo(0,y)}
+ else if(a==='sfclear'){sf={q:'',cat:'All',pri:'All',ph:'All',sort:sf.sort};const y=scrollY;render();scrollTo(0,y)}
+ else if(a==='pkreset'){S.packed={};save();const y=scrollY;render();scrollTo(0,y)}
+ else if(a==='pkx'){S.pkOut=S.pkOut||{};S.pkOut[t.dataset.k]=t.dataset.l;save();const y=scrollY;render();scrollTo(0,y)}
+ else if(a==='pkr'){if(S.pkOut)delete S.pkOut[t.dataset.k];save();const y=scrollY;render();scrollTo(0,y)}
+ else if(a==='pkdel'){S.pkAdd=(S.pkAdd||[]).filter(x=>x.k!==t.dataset.k);save();const y=scrollY;render();scrollTo(0,y)}
+ else if(a==='pkadd'){const l=(document.getElementById('pkn').value.trim()||document.getElementById('pks').value);if(!l)return;S.pkAdd=S.pkAdd||[];S.pkAdd.push({k:'a'+Date.now(),l});save();const y=scrollY;render();scrollTo(0,y)}
+ else if(a==='cat'){cat=v;render()}
+ else if(a==='open'){open[id]=!open[id];list()}
+ else if(a==='mkout'||a==='mkout-sel'){const pid=a==='mkout'?id:(document.getElementById('wpick')?.value||'');if(!pid){document.getElementById('wpick')?.focus();return}wPick=pid;wSel=pid;wOcc='';wLayer=S.layer||/Autumn|Winter/.test(season);render()}
+ else if(a==='wocc'){wOcc=v;const y=scrollY;render();scrollTo(0,y)}
+ else if(a==='wclose'){wPick='';render()}
+ else if(a==='own'){const i=items().find(x=>x.id===id);S.owned[id]=!isOwned(i);save();outs=null;const y=scrollY;render();scrollTo(0,y)}
+ else if(a==='del'){S.custom=S.custom.filter(x=>x.id!==id);if(wPick===id)wPick='';if(wSel===id)wSel='';save();outs=null;render()}
+ else if(a==='add'){document.getElementById('nc').innerHTML=[...new Set(D.map(i=>i.cat))].map(c=>`<option>${esc(c)}</option>`).join('');document.getElementById('nn').value='';document.getElementById('dlg').showModal()}
+ else if(a==='cancel')document.getElementById('dlg').close();
+ else if(a==='save-add'){const n=document.getElementById('nn').value.trim();if(!n)return;S.custom.push({id:'c'+Date.now(),cat:document.getElementById('nc').value,name:n,own:true,need:'no',pairs:[],occ:OC.slice(),pri:'Low',notes:'Added by you',custom:true,phase:''});save();outs=null;document.getElementById('dlg').close();render()}});
+document.addEventListener('change',e=>{const a=e.target.dataset.act;if(a==='sf'){sf[e.target.dataset.f]=e.target.value;shopList()}else if(a==='wpick'){wSel=e.target.value}else if(a==='wlayer'){wLayer=e.target.checked;const y=scrollY;render();scrollTo(0,y)}else if(a==='layer'){S.layer=e.target.checked;save();outs=null;render()}else if(a==='pkl'||a==='pkg'){pk[a==='pkl'?'laundry':'gym']=e.target.checked;const y=scrollY;render();scrollTo(0,y)}else if(a==='pk'){S.packed=S.packed||{};S.packed[e.target.dataset.k]=e.target.checked;save();const c=[...document.querySelectorAll('[data-act=pk]')];document.getElementById('pkc').textContent='Packed '+c.filter(x=>x.checked).length+' of '+c.length}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;list()}else if(e.target.id==='sq'){sf.q=e.target.value;shopList()}});
+render();
+</script></body></html>
